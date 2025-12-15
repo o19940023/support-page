@@ -259,40 +259,28 @@
         <!-- Contact Support -->
         <div class="card">
             <h2>📧 Contact Support</h2>
-            <p>Have a question, issue, or feedback? We're here to help! Fill out the form below and we'll get back to you within 24-48 hours.</p>
+            <p>Have a question, issue, or feedback? We're here to help! Send us an email and we'll get back to you within 24-48 hours.</p>
             
-            <form class="contact-form" id="supportForm" action="https://formspree.io/f/xpwzgkvq" method="POST">
-                <div class="form-group">
-                    <label for="email">Your Email *</label>
-                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+            <div class="contact-info" style="margin-top: 20px;">
+                <div class="contact-item" style="flex: 1;">
+                    <span class="icon">✉️</span>
+                    <div>
+                        <strong>Email Us</strong><br>
+                        <a href="mailto:ramizmehdi9@gmail.com?subject=What To Watch - Support Request">ramizmehdi9@gmail.com</a>
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="subject">Subject *</label>
-                    <select id="subject" name="subject" required>
-                        <option value="">Select a topic...</option>
-                        <option value="Bug Report">Bug Report</option>
-                        <option value="Feature Request">Feature Request</option>
-                        <option value="Account Issue">Account Issue</option>
-                        <option value="General Feedback">General Feedback</option>
-                        <option value="General Question">General Question</option>
-                        <option value="Other">Other</option>
-                    </select>
+                <div class="contact-item" style="flex: 1;">
+                    <span class="icon">⏰</span>
+                    <div>
+                        <strong>Response Time</strong><br>
+                        24-48 hours
+                    </div>
                 </div>
-                
-                <div class="form-group">
-                    <label for="message">Message *</label>
-                    <textarea id="message" name="message" required placeholder="Please describe your issue or question in detail..."></textarea>
-                </div>
-                
-                <input type="hidden" name="_subject" value="What To Watch - Support Request">
-                
-                <button type="submit" class="submit-btn">Send Message</button>
-            </form>
-            
-            <div class="success-message" id="successMessage">
-                ✅ Thank you! Your message has been sent. We'll respond within 24-48 hours.
             </div>
+            
+            <a href="mailto:ramizmehdi9@gmail.com?subject=What To Watch - Support Request" class="submit-btn" style="display: inline-block; text-decoration: none; margin-top: 20px; text-align: center;">
+                📩 Send Email
+            </a>
         </div>
 
         <!-- FAQ Section -->
@@ -325,28 +313,7 @@
             </div>
         </div>
 
-        <!-- Direct Contact -->
-        <div class="card">
-            <h2>📬 Direct Contact</h2>
-            <p>You can also reach us directly via email:</p>
-            
-            <div class="contact-info">
-                <div class="contact-item">
-                    <span class="icon">✉️</span>
-                    <div>
-                        <strong>Email</strong><br>
-                        <a href="mailto:ramizmehdi9@gmail.com">ramizmehdi9@gmail.com</a>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <span class="icon">⏰</span>
-                    <div>
-                        <strong>Response Time</strong><br>
-                        24-48 hours
-                    </div>
-                </div>
-            </div>
-        </div>
+
 
         <!-- App Info -->
         <div class="card">
@@ -370,23 +337,6 @@
         </footer>
     </div>
 
-    <script>
-        // Form submission handling
-        document.getElementById('supportForm').addEventListener('submit', function(e) {
-            const form = this;
-            const submitBtn = form.querySelector('.submit-btn');
-            const successMsg = document.getElementById('successMessage');
-            
-            submitBtn.textContent = 'Sending...';
-            submitBtn.disabled = true;
-            
-            // Let the form submit naturally to Formspree
-            // Show success message after a delay
-            setTimeout(function() {
-                form.style.display = 'none';
-                successMsg.style.display = 'block';
-            }, 1000);
-        });
-    </script>
+
 </body>
 </html>
