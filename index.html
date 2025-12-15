@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What To Watch - Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 24px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            color: #888;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .card h2 {
+            color: #FFD700;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            color: #FFD700;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 14px 16px;
+            color: #fff;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .faq-item h3 {
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item h3::after {
+            content: '+';
+            color: #FFD700;
+            font-size: 1.5rem;
+        }
+
+        .faq-item p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .contact-item .icon {
+            font-size: 1.5rem;
+        }
+
+        .contact-item a {
+            color: #FFD700;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+        }
+
+        footer a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(0, 200, 100, 0.2);
+            border: 1px solid rgba(0, 200, 100, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #00c864;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .container {
+                padding: 20px 15px;
+            }
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🎬</div>
+            <h1>What To Watch</h1>
+            <p class="tagline">AI-Powered Movie Recommendation Assistant</p>
+        </header>
+
+        <!-- Contact Support -->
+        <div class="card">
+            <h2>📧 Contact Support</h2>
+            <p>Have a question, issue, or feedback? We're here to help! Fill out the form below and we'll get back to you within 24-48 hours.</p>
+            
+            <form class="contact-form" id="supportForm" action="https://formspree.io/f/xpwzgkvq" method="POST">
+                <div class="form-group">
+                    <label for="email">Your Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Select a topic...</option>
+                        <option value="Bug Report">Bug Report</option>
+                        <option value="Feature Request">Feature Request</option>
+                        <option value="Account Issue">Account Issue</option>
+                        <option value="Subscription">Subscription / Payment</option>
+                        <option value="General Question">General Question</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" name="message" required placeholder="Please describe your issue or question in detail..."></textarea>
+                </div>
+                
+                <input type="hidden" name="_subject" value="What To Watch - Support Request">
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+            
+            <div class="success-message" id="successMessage">
+                ✅ Thank you! Your message has been sent. We'll respond within 24-48 hours.
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="card">
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h3>How does the AI recommendation work?</h3>
+                <p>Our AI analyzes your mood, genre preferences, viewing time, and other factors through interactive questions. It then searches through thousands of movies and TV shows to find the perfect match for you.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Is the app free to use?</h3>
+                <p>Yes! The basic features are completely free. We offer an optional premium subscription (Deep Search) for more advanced AI recommendations. You can also unlock premium features for 24 hours by sharing the app with friends.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>How do I cancel my subscription?</h3>
+                <p>You can manage or cancel your subscription through your device's App Store settings. Go to Settings → [Your Name] → Subscriptions → What To Watch → Cancel Subscription.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>Why do I need to create an account?</h3>
+                <p>An account allows you to save your favorite movies, sync across devices, participate in daily quizzes, and compete on the leaderboard. You can sign in with Google, Apple, or email.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>How does Couple Match work?</h3>
+                <p>Create a party and share the code with your partner. Both of you swipe through movies - when you both like the same movie, it's a match! Perfect for deciding what to watch together.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h3>What languages are supported?</h3>
+                <p>The app supports English, Turkish, Azerbaijani, Russian, and Spanish. The language is automatically detected based on your device settings, or you can change it manually in the app settings.</p>
+            </div>
+        </div>
+
+        <!-- Direct Contact -->
+        <div class="card">
+            <h2>📬 Direct Contact</h2>
+            <p>You can also reach us directly via email:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="icon">✉️</span>
+                    <div>
+                        <strong>Email</strong><br>
+                        <a href="mailto:qafsuport@gmail.com">qafsuport@gmail.com</a>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">⏰</span>
+                    <div>
+                        <strong>Response Time</strong><br>
+                        24-48 hours
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- App Info -->
+        <div class="card">
+            <h2>📱 About the App</h2>
+            <p><strong>What To Watch</strong> is an AI-powered movie and TV show recommendation app that helps you discover your next favorite content. Features include:</p>
+            <ul style="color: #ccc; margin-left: 20px; margin-top: 15px;">
+                <li>Personalized AI recommendations based on your mood and preferences</li>
+                <li>Daily poster quiz with global leaderboard</li>
+                <li>Couple Match mode for watching together</li>
+                <li>Online movie duel with friends</li>
+                <li>Trending movies, series, and anime</li>
+                <li>Save favorites and sync across devices</li>
+            </ul>
+        </div>
+
+        <footer>
+            <p>© 2025 What To Watch. All rights reserved.</p>
+            <p style="margin-top: 10px;">
+                <a href="privacy.html">Privacy Policy</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Form submission handling
+        document.getElementById('supportForm').addEventListener('submit', function(e) {
+            const form = this;
+            const submitBtn = form.querySelector('.submit-btn');
+            const successMsg = document.getElementById('successMessage');
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Let the form submit naturally to Formspree
+            // Show success message after a delay
+            setTimeout(function() {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
